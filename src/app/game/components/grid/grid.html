@@ -1,0 +1,15 @@
+<div class="space-y-5">
+  @if(winnerPlayer){
+  <h1 class="text-4xl text-white">The winner is {{winnerPlayer}}</h1>
+  }
+  <div class="grid grid-cols-3 gap-2">
+    @for (cell of board; track $index) {
+    <button class="cell w-20 h-20 bg-blue-700" (click)="fillCell($index)">
+      {{ cell }}
+    </button>
+    }
+  </div>
+  <button (click)="resetGame()" class="bg-blue-700 hover:bg-blue-900 text-white font-bold py-2 px-4 rounded">
+    Resetar game
+  </button>
+</div>
